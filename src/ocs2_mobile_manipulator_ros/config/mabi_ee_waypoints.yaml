@@ -1,0 +1,44 @@
+mabi_ee_waypoint_publisher:
+  ros__parameters:
+    frame_id: world
+    ee_frame: WRIST_2
+    target_topic: mobile_manipulator_mpc_target
+    observation_topic: mobile_manipulator_mpc_observation
+    marker_topic: mobile_manipulator/ee_waypoint_markers
+    seconds_per_segment: 2.0
+    publish_once: true
+    loop: false
+    sequential: true
+    reach_tolerance: 0.18
+    waypoint_timeout: 20.0
+    refresh_active_target: true
+    active_target_refresh_period: 1.0
+    stalled_input_norm: 0.03
+    stalled_duration: 4.0
+    stalled_reach_tolerance: 0.8
+    status_log_period: 2.0
+    max_segment_length: 1.5
+    split_first_from_current: true
+    show_expanded_waypoints: false
+    input_dim: 8
+
+    # Format: [x, y, z, yaw, x, y, z, yaw, ...]
+    # The node converts yaw to quaternion and publishes target states as
+    # [x, y, z, qx, qy, qz, qw].
+    waypoints_xyz_yaw:
+      - 0.0
+      - 5.0
+      - 0.75
+      - 0.0
+      - -5.0
+      - 0.25
+      - 0.72
+      - 0.0
+      - 5.0
+      - -0.25
+      - 0.82
+      - 0.0
+      - -5.0
+      - 0.00
+      - 0.70
+      - 0.0
